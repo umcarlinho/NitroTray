@@ -1,0 +1,30 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="NitroTray" Manufacturer="NitroTray" Version="$(var.ReleaseVersion)"
+           UpgradeCode="AC7E82C9-874A-4143-B2AE-C358C2456771" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Uma versão mais recente do NitroTray já está instalada." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="NitroTray.exe" SourceFile="$(var.Payload)\NitroTray.exe" />
+    <Property Id="ARPPRODUCTICON" Value="NitroTray.exe" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="NitroTray" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Main" Title="NitroTray">
+      <Component Directory="INSTALLFOLDER">
+        <File Id="AppExe" Source="$(var.Payload)\NitroTray.exe" KeyPath="yes">
+          <Shortcut Id="AppShortcut" Directory="ProgramMenuFolder" Name="NitroTray"
+                    Advertise="yes" WorkingDirectory="INSTALLFOLDER" Icon="NitroTray.exe" />
+        </File>
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="KeyExe" Source="$(var.Payload)\NitroKey.exe" KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                       Name="NitroTrayKey" Type="string" Value="&quot;[#KeyExe]&quot;" />
+      </Component>
+      <Files Directory="INSTALLFOLDER" Include="$(var.Payload)\**">
+        <Exclude Files="$(var.Payload)\NitroTray.exe" />
+        <Exclude Files="$(var.Payload)\NitroKey.exe" />
+      </Files>
+    </Feature>
+  </Package>
+</Wix>
