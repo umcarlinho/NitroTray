@@ -35,6 +35,13 @@ O auxiliar da tecla Nitro (`NitroKey.exe`) começa a funcionar no próximo login
 
 O MSI não tem assinatura digital de editor. Cada release inclui um arquivo `.sha256` para conferir o download. Para desinstalar, procure **NitroTray** em **Configurações → Aplicativos**.
 
+## Imagens
+<img width="526" height="709" alt="image" src="https://github.com/user-attachments/assets/f51a76d3-aeec-4df0-af08-4084e92d8c8f" />
+<img width="201" height="152" alt="image" src="https://github.com/user-attachments/assets/1a8f21f0-280b-476d-a7b1-589799b87910" />
+<img width="380" height="200" alt="image" src="https://github.com/user-attachments/assets/96ba3a6b-4ae1-4733-b714-0c89c1ff2a4f" />
+<img width="473" height="236" alt="image" src="https://github.com/user-attachments/assets/7cfcd8d0-c843-4450-acd6-137f61317402" />
+<img width="349" height="174" alt="image" src="https://github.com/user-attachments/assets/51d824f8-2761-4b5f-8e67-7e461ad4b483" />
+
 ## Suporte e desenvolvimento
 
 Se o painel informar que não conseguiu acessar `AcerGamingFunction`, confirme que a execução como administrador foi autorizada. Se a mensagem persistir, inclua o modelo e a versão da BIOS no relato. O registro da inicialização fica em `%LOCALAPPDATA%\NitroTray\startup.log`.
