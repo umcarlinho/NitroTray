@@ -1,0 +1,5 @@
+<WixLocalization Culture="pt-br" Codepage="1252"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="CustomizeDlgText" Value="Escolha abaixo se o botão Nitro do notebook deve abrir o NitroTray no lugar do software oficial da Acer. A opção marcada instala o NitroTray como programa padrão da tecla Nitro." />
+  <String Id="CustomizeDlgDescription" Value="Marque a opção para usar o NitroTray na tecla Nitro." />
+</WixLocalization>

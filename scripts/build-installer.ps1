@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')]
-    [string]$Version = '1.1.0'
+    [string]$Version = '1.2.0'
 )
 $ErrorActionPreference = 'Stop'
 $v = [version]$Version
@@ -21,6 +21,13 @@ try {
         "-p:Payload=$payload" -o $out
     if ($LASTEXITCODE) { throw 'Falha ao gerar o MSI.' }
     $msi = Join-Path $out "NitroTray-$Version-win-x64.msi"
+    if (-not (Test-Path -LiteralPath $msi)) {
+        $built = Get-ChildItem -LiteralPath $out -Filter "NitroTray-$Version-win-x64.msi" -Recurse |
+            Select-Object -First 1
+        if (-not $built) { throw "MSI não encontrado em $out." }
+        Move-Item -LiteralPath $built.FullName -Destination $msi -Force
+        Remove-Item -LiteralPath (Split-Path $built.FullName -Parent) -Recurse -Force
+    }
     $hash = (Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash.ToLowerInvariant()
     Set-Content -LiteralPath "$msi.sha256" -Encoding ascii -Value "$hash  $([IO.Path]::GetFileName($msi))"
     Write-Output $msi

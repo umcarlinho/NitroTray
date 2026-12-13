@@ -1,15 +1,23 @@
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package Name="NitroTray" Manufacturer="NitroTray" Version="$(var.ReleaseVersion)"
+           Language="0"
            UpgradeCode="AC7E82C9-874A-4143-B2AE-C358C2456771" Scope="perMachine">
     <MajorUpgrade DowngradeErrorMessage="Uma versão mais recente do NitroTray já está instalada." />
     <MediaTemplate EmbedCab="yes" />
     <Icon Id="NitroTray.exe" SourceFile="$(var.Payload)\NitroTray.exe" />
     <Property Id="ARPPRODUCTICON" Value="NitroTray.exe" />
+
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="NitroTray" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
-    <Feature Id="Main" Title="NitroTray">
+
+    <Feature Id="Main" Title="NitroTray" Description="Aplicativo principal, ícone na bandeja e início automático com o Windows."
+             AllowAbsent="no">
       <Component Directory="INSTALLFOLDER">
         <File Id="AppExe" Source="$(var.Payload)\NitroTray.exe" KeyPath="yes">
           <Shortcut Id="AppShortcut" Directory="ProgramMenuFolder" Name="NitroTray"
@@ -19,11 +27,17 @@
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
                        Name="NitroTray" Type="string" Value="&quot;[#AppExe]&quot; --tray" />
       </Component>
-      <Component Directory="INSTALLFOLDER">
-        <File Id="KeyExe" Source="$(var.Payload)\NitroKey.exe" KeyPath="yes" />
-        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
-                       Name="NitroTrayKey" Type="string" Value="&quot;[#KeyExe]&quot;" />
-      </Component>
+
+      <Feature Id="NitroKey" Title="Usar o botão Nitro do notebook para abrir o NitroTray"
+               Description="Marque esta opção para que o botão Nitro abra o NitroTray em vez do software oficial da Acer. Se preferir continuar usando o software oficial, desmarque. A tecla passa a responder ao NitroTray no próximo login."
+               Level="1">
+        <Component Directory="INSTALLFOLDER">
+          <File Id="KeyExe" Source="$(var.Payload)\NitroKey.exe" KeyPath="yes" />
+          <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                         Name="NitroTrayKey" Type="string" Value="&quot;[#KeyExe]&quot;" />
+        </Component>
+      </Feature>
+
       <Files Directory="INSTALLFOLDER" Include="$(var.Payload)\**">
         <Exclude Files="$(var.Payload)\NitroTray.exe" />
         <Exclude Files="$(var.Payload)\NitroKey.exe" />

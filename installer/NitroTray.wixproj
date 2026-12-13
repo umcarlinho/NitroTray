@@ -2,6 +2,10 @@
   <PropertyGroup>
     <InstallerPlatform>x64</InstallerPlatform>
     <OutputName>NitroTray-$(ReleaseVersion)-win-x64</OutputName>
+    <Cultures>pt-br</Cultures>
     <DefineConstants>ReleaseVersion=$(ReleaseVersion);Payload=$(Payload)</DefineConstants>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
 </Project>
