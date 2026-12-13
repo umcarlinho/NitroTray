@@ -53,7 +53,7 @@ internal static class Program
         return CallNextHookEx(0, code, message, data);
     }
 
-    private static async void Open()
+    private static void Open()
     {
         if (launching) return;
         launching = true;
@@ -63,17 +63,57 @@ internal static class Program
             {
                 using (p) return p.SessionId == Session;
             });
-            if (running && show != null) show.Set();
-            else await Task.Run(() =>
+
+            if (running)
             {
-                using var process = Process.Start(new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory, "NitroTray.exe"))
-                    { UseShellExecute = true, Verb = "runas" });
-                if (!running && process != null && !process.HasExited) process.WaitForInputIdle(5000);
+                show?.Set();
+                return;
+            }
+
+            string exe = Path.Combine(AppContext.BaseDirectory, "NitroTray.exe");
+            if (!File.Exists(exe))
+            {
+                Log($"NitroTray.exe não encontrado em {AppContext.BaseDirectory}");
+                return;
+            }
+
+            // Não usar WaitForInputIdle: processos elevados podem não expor uma
+            // janela imediatamente e a espera lança uma exceção enganosa.
+            Process.Start(new ProcessStartInfo(exe)
+            {
+                UseShellExecute = true,
+                Verb = "runas",
             });
         }
-        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC cancelado */ }
-        catch (Exception ex) { MessageBox.Show(ex.Message, "Tecla Nitro"); }
-        finally { launching = false; }
+        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            // UAC cancelado pelo usuário: nada a fazer.
+        }
+        catch (Exception ex)
+        {
+            Log("Falha ao abrir o NitroTray: " + ex);
+        }
+        finally
+        {
+            launching = false;
+        }
+    }
+
+    private static void Log(string message)
+    {
+        try
+        {
+            string dir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NitroTray");
+            Directory.CreateDirectory(dir);
+            File.AppendAllText(
+                Path.Combine(dir, "nitrokey.log"),
+                $"[{DateTime.Now:u}] {message}{Environment.NewLine}");
+        }
+        catch
+        {
+            // log é best-effort
+        }
     }
 
     private delegate nint HookProc(int code, nint message, nint data);

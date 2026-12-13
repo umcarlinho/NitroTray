@@ -15,6 +15,9 @@
           <Shortcut Id="AppShortcut" Directory="ProgramMenuFolder" Name="NitroTray"
                     Advertise="yes" WorkingDirectory="INSTALLFOLDER" Icon="NitroTray.exe" />
         </File>
+        <!-- Início automático já minimizado, apenas na bandeja. -->
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                       Name="NitroTray" Type="string" Value="&quot;[#AppExe]&quot; --tray" />
       </Component>
       <Component Directory="INSTALLFOLDER">
         <File Id="KeyExe" Source="$(var.Payload)\NitroKey.exe" KeyPath="yes" />

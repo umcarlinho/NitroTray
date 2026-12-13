@@ -95,14 +95,28 @@ public partial class App : Application
             return;
         }
 
+        bool startHidden = Array.IndexOf(e.Args, "--tray") >= 0
+            || Array.IndexOf(e.Args, "--start-minimized") >= 0;
+
+        // O app vive na bandeja: fechar a janela não deve encerrar o processo.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
         _window = new MainWindow(_viewModel);
         Log("Janela criada.");
         _tray = new TrayIcon(_viewModel, ShowWindow, ExitApplication);
         Log("Ícone de bandeja instalado.");
 
         _window.HiddenToTray += (_, _) => _tray.ShowHiddenHint();
-        _window.Show();
-        Log($"Janela exibida (Visible={_window.IsVisible}).");
+
+        if (startHidden)
+        {
+            Log("Iniciado oculto, apenas na bandeja.");
+        }
+        else
+        {
+            _window.Show();
+            Log($"Janela exibida (Visible={_window.IsVisible}).");
+        }
 
         _ = _viewModel.InitializeAsync();
         Log("InitializeAsync disparado.");

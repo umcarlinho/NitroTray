@@ -29,9 +29,9 @@ O projeto não oferece controle de RGB, curvas personalizadas de ventoinha nem p
 
 1. Em [Releases](https://github.com/umcarlinho/NitroTray/releases/latest), baixe o arquivo **`NitroTray-<versão>-win-x64.msi`**. O pacote para Windows 10/11 x64 já inclui o runtime .NET.
 2. Execute o instalador e abra **NitroTray** pelo menu Iniciar. O Windows pede permissão de administrador porque o acesso aos controles do firmware exige elevação. Não é necessário desinstalar o NitroSense; se mantiver os dois, use apenas um deles para aplicar ajustes por vez.
-3. Feche a janela para manter o aplicativo na bandeja. Clique duas vezes no ícone para reabrir o painel ou use o botão direito para acessar os controles. Para encerrar, escolha **Sair**.
+3. Depois de instalado, o NitroTray e o auxiliar da tecla Nitro passam a iniciar com o Windows: o painel abre **direto na bandeja**, sem exibir a janela. Feche a janela a qualquer momento para voltar à bandeja. Clique duas vezes no ícone para abrir o painel ou use o botão direito para acessar os controles. Para encerrar, escolha **Sair**.
 
-O auxiliar da tecla Nitro (`NitroKey.exe`) começa a funcionar no próximo login. Para usar a tecla logo após a instalação, abra o auxiliar uma vez na pasta `NitroTray` em **Arquivos de Programas**.
+O auxiliar da tecla Nitro (`NitroKey.exe`) começa a funcionar no próximo login. Para usar a tecla logo após a instalação, abra o auxiliar uma vez na pasta `NitroTray` em **Arquivos de Programas**. Se o NitroTray já estiver na bandeja, a tecla apenas traz a janela de volta; se estiver encerrado, ela abre o aplicativo.
 
 O MSI não tem assinatura digital de editor. Cada release inclui um arquivo `.sha256` para conferir o download. Para desinstalar, procure **NitroTray** em **Configurações → Aplicativos**.
 
